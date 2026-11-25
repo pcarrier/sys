@@ -73,6 +73,7 @@ lib.mkMerge [
         ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
           chatgpt
           mas
+          orbstack
         ];
       sessionVariables = {
         OLLAMA_HOST = "dog";
