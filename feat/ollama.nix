@@ -10,6 +10,10 @@
   };
 
   systemd.services.ollama.serviceConfig = {
+    # The upstream module currently leaves DynamicUser enabled even when a
+    # static user and group are configured. Disable it so systemd does not
+    # require /var/lib/private to be mode 0700.
+    DynamicUser = lib.mkForce false;
     StateDirectoryMode = "0750";
     UMask = lib.mkForce "0027";
   };
