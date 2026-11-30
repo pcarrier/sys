@@ -32,6 +32,14 @@ lib.bare {
               '';
             };
           };
+          "nj.pcarrier.com" = {
+            enableACME = true;
+            forceSSL = true;
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:8280";
+              proxyWebsockets = true;
+            };
+          };
         };
 
         services.yas = {
