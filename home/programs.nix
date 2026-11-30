@@ -169,7 +169,7 @@ lib.mkMerge [
       nh = {
         enable = true;
         clean.enable = true;
-        flake = "/src/sys";
+        flake = "/src/pcarrier/sys";
       };
       ssh = {
         enable = true;
@@ -395,7 +395,7 @@ lib.mkMerge [
           cm.body = ''g cm -m "$argv"'';
           nu.body = ''
             set -l ref (git -C ${
-              if pkgs.stdenv.hostPlatform.isDarwin then "~/src/sys" else "/src/sys"
+              if pkgs.stdenv.hostPlatform.isDarwin then "~/src/pcarrier/sys" else "/src/pcarrier/sys"
             } rev-parse HEAD)
             for host in $argv
               echo === $host ===
