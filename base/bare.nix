@@ -1,10 +1,16 @@
-{ lib, ... }:
+{ lib, desktop, ... }:
 {
   boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
   };
   programs._1password-gui.enable = true;
+  xdg.mime.defaultApplications = lib.mkIf desktop {
+    "text/html" = "helium.desktop";
+    "application/xhtml+xml" = "helium.desktop";
+    "x-scheme-handler/http" = "helium.desktop";
+    "x-scheme-handler/https" = "helium.desktop";
+  };
   services = {
     tailscale = {
       enable = true;

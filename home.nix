@@ -28,6 +28,12 @@
     };
     overlays = [
       nix-vscode-extensions.overlays.default
+      (
+        final: prev:
+        lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+          helium = final.callPackage ./home/helium.nix { };
+        }
+      )
       # Let Chromium-based apps see PipeWire cameras.
       #
       # `WebRtcPipeWireCamera` is disabled by default in every Chromium
@@ -42,8 +48,7 @@
       # Every list below restates the features that package's own wrapper
       # already passes. Each of those wrappers puts its flags before `"$@"`,
       # and Chromium honours only the *last* `--enable-features` it is given,
-      # so naming just the new feature silently drops the rest — hardware
-      # decode and encode for Brave, screen sharing for the Electron apps.
+      # so naming just the new feature silently drops screen sharing.
       #
       # `WebRTCPipeWireCapturer`, which Slack and Legcord already set, is
       # *screen capture*. It is a different feature from the camera one and
@@ -51,11 +56,8 @@
       (
         _: prev:
         let
-          # Only Brave takes `commandLineArgs`; the Electron apps are wrapped
-          # in place. In place, rather than joined into a new path, because a
-          # generated desktop entry may hardcode an absolute path to this
-          # derivation's own `bin/`, and wrapping that file keeps a launcher
-          # and a shell invocation on the same binary.
+          # Wrap in place so desktop entries with absolute paths and shell
+          # invocations both pick up the camera flag.
           withCamera =
             package: binary: features:
             package.overrideAttrs (old: {
@@ -70,9 +72,6 @@
         # these packages are `.app` bundles under `$out/Applications` with no
         # `$out/bin/<binary>` for `wrapProgram` to find.
         lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
-          brave = prev.brave.override {
-            commandLineArgs = "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoEncoder,WaylandWindowDecorations,WebRtcPipeWireCamera";
-          };
           slack = withCamera prev.slack "slack" "WaylandWindowDecorations,WebRTCPipeWireCapturer";
           legcord =
             withCamera prev.legcord "legcord"

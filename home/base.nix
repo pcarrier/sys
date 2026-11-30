@@ -96,7 +96,7 @@ lib.mkMerge [
         home = {
           packages = with pkgs; [
             blueman
-            brave
+            helium
             brightnessctl
             noto-fonts-color-emoji
             coppwr
@@ -135,7 +135,7 @@ lib.mkMerge [
   })
   (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
-    # PragmataPro has no CJK coverage, so browsers (Brave/Chromium) render
+    # PragmataPro has no CJK coverage, so Chromium-based browsers render
     # tofu without an explicit fallback in the default font families.
     home.packages = with pkgs; [
       noto-fonts-cjk-sans

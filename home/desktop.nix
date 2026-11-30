@@ -14,8 +14,8 @@ let
   wsConfig = pkgs.writeText "ws.yaml" ''
     version: "0.5"
     processes:
-      brave:
-        command: ${pkgs.brave}/bin/brave
+      helium:
+        command: ${lib.getExe pkgs.helium}
         availability:
           restart: always
       claude-desktop:
