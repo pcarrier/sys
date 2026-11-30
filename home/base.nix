@@ -106,6 +106,7 @@ lib.mkMerge [
             lxqt.pavucontrol-qt
           ];
           sessionVariables = {
+            BROWSER = "helium";
             EDITOR = "${pkgs.neovim}/bin/nvim";
             VISUAL = "${pkgs.neovim}/bin/nvim";
           };
