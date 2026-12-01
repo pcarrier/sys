@@ -33,9 +33,14 @@ lib.bare {
               '';
             };
           };
-          "nj.pcarrier.com" = {
+          "pcarrier.biostream.tech" = {
             enableACME = true;
             forceSSL = true;
+            locations."~ ^/api/datasets/(upload|[^/]+/file)$" = {
+              proxyPass = "http://127.0.0.1:8280";
+              # Match the gateway's 1 GiB file limit plus 4 KiB of multipart framing.
+              extraConfig = "client_max_body_size 1048580k;";
+            };
             locations."/" = {
               proxyPass = "http://127.0.0.1:8280";
               proxyWebsockets = true;
