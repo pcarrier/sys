@@ -1857,11 +1857,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796062338,
-        "narHash": "sha256-Z+fZbav1LmZiv0ze9ptRkHYCSs+5iI44i+rjf8nPQfs=",
+        "lastModified": 1796127132,
+        "narHash": "sha256-Sipfe6CZQmai963inlUhe39qA3mYVzuisoTRDpH57rQ=",
         "owner": "pcarrier",
         "repo": "yas",
-        "rev": "4a8d3ff610971bfc653fd19585eefb387f5e455b",
+        "rev": "4fd7385db0d3ec9606419e7b95f356740b9318f2",
         "type": "github"
       },
       "original": {

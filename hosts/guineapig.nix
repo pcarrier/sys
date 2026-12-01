@@ -11,10 +11,9 @@ lib.bare {
     ../feat/yas.nix
     ../feat/zfs.nix
     (
-      { config, lib, ... }:
+      { lib, ... }:
       let
         domain = "guineapig.pcarrier.com";
-        certDir = config.security.acme.certs.${domain}.directory;
         reportDir = "/src/biostream-tech/v2/progress";
         reportHeaders = ''
           disable_symlinks on;
@@ -97,22 +96,14 @@ lib.bare {
               addr = "0.0.0.0";
               port = 443;
               publicPort = 443;
-              certificateFile = "${certDir}/fullchain.pem";
-              keyFile = "${certDir}/key.pem";
               openFirewall = true;
             };
           };
         };
 
-        security.acme.certs.${domain}.reloadServices = [ "yas-server@pcarrier.service" ];
         systemd.services."yas-server@pcarrier" = {
-          wants = [ "acme-${domain}.service" ];
-          after = [ "acme-${domain}.service" ];
           unitConfig.ConditionPathExists = "/etc/yas.env";
-          serviceConfig = {
-            AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-            SupplementaryGroups = [ config.security.acme.certs.${domain}.group ];
-          };
+          serviceConfig.AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
         };
       }
     )
