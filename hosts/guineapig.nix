@@ -16,14 +16,14 @@ lib.bare {
         domain = "guineapig.pcarrier.com";
         certDir = config.security.acme.certs.${domain}.directory;
         reportDir = "/src/biostream-tech/v2/progress";
-        reportConfig = ''
-          auth_request /_delta_session;
+        reportHeaders = ''
           disable_symlinks on;
           add_header Cache-Control "private, no-store" always;
           add_header X-Content-Type-Options "nosniff" always;
           add_header Referrer-Policy "same-origin" always;
           add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
         '';
+        reportConfig = reportHeaders + "auth_request /_delta_session;";
       in
       {
         networking.domain = "pcarrier.com";
@@ -50,8 +50,7 @@ lib.bare {
               root = reportDir;
               tryFiles = "/index.html =404";
               extraConfig = reportConfig + ''
-                # Render Nightjar's sign-in page at the report URL so login returns here.
-                error_page 401 = /;
+                error_page 401 = /_delta_entry;
               '';
             };
             locations."~ ^/delta/(report[.]js|review[.](js|css)|fonts/ibm-plex-sans[.]woff2|fonts/ibmplexsans-OFL[.]txt|screenshots/[a-z0-9-]+[.]webp)$" = {
@@ -59,6 +58,15 @@ lib.bare {
               extraConfig = reportConfig;
             };
             locations."/delta/".return = 404;
+            locations."= /_delta_entry" = {
+              root = reportDir;
+              tryFiles = "/sign-in.html =404";
+              extraConfig = reportHeaders + "internal;";
+            };
+            locations."= /delta/sign-in.js" = {
+              alias = "${reportDir}/sign-in.js";
+              extraConfig = reportHeaders;
+            };
             locations."= /_delta_session" = {
               proxyPass = "http://127.0.0.1:8281/auth/session";
               extraConfig = ''
