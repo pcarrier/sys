@@ -7,6 +7,7 @@ lib.bare {
   hardware = ../hw/guineapig.nix;
   extraModules = [
     disko.nixosModules.disko
+    ../feat/docker.nix
     ../feat/yas.nix
     ../feat/zfs.nix
     (
