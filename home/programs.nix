@@ -169,7 +169,7 @@ lib.mkMerge [
       nh = {
         enable = true;
         clean.enable = true;
-        flake = "/src/pcarrier/sys";
+        flake = lib.mkDefault "/src/pcarrier/sys";
       };
       ssh = {
         enable = true;
