@@ -14,7 +14,6 @@ lib.bare {
     ../feat/libk.nix
     ../feat/mail.nix
     ../feat/media.nix
-    ../feat/mymoo.nix
     ../feat/nvidia.nix
     ../feat/ollama.nix
     ../feat/plentys.nix
