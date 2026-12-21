@@ -343,6 +343,14 @@ lib.mkMerge [
         interactiveShellInit = ''
           set fish_greeting
 
+          # YAS can inherit TERM=dumb from a service or Muster. Fish then
+          # suppresses its native OSC 133 prompt and command markers.
+          if isatty stdout; and contains -- "$TERM" "" dumb
+            if set -q YAS_SOCK; or set -q YAS_SERVER_NAME
+              set -gx TERM xterm-256color
+            end
+          end
+
           function __fish_postexec --on-event fish_postexec
             set_color yellow
             echo took $CMD_DURATION ms

@@ -1,7 +1,6 @@
 {
   yas,
   pkgs,
-  system,
   lib,
   config,
   ...
@@ -137,11 +136,6 @@ in
     map (
       user:
       lib.nameValuePair "yas-server@${user}" {
-        # Each server owns a desktop. Restart users individually on hound
-        # for the 0.7.4 rollout so one user's upgrade preserves the others.
-        restartIfChanged = lib.mkIf (
-          config.networking.hostName == "hound" && yas.packages.${system}.yas.version == "0.7.4"
-        ) false;
         environment = {
           # A system service inherits no XDG_RUNTIME_DIR, and yas's compositor
           # falls back to std::env::temp_dir() when it finds none — putting the

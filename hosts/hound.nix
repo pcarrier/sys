@@ -25,6 +25,10 @@ lib.bare {
     {
       home-manager.users.pcarrier.programs.nh.flake = "/src/sys";
 
+      # Each resolvconf update restarts nscd. Network interfaces and Tailscale
+      # can trigger six starts in ten seconds at boot, exceeding the default five.
+      systemd.services.nscd.startLimitBurst = 12;
+
       # No weekly full `zpool trim`: on tank's four 870 QVO (QLC) SSDs it ran for days (10-12: 16-26 % after 12 h,
       # IO pressure ~82 %), slowing every release build, Docker container start and CI job on this host all along
       # (deploy #234: 337 s before its keys; incident Ops:incidents/hound-trim-slows-release-build-20261012.md).
