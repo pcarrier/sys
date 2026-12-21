@@ -1438,6 +1438,22 @@
         "type": "github"
       }
     },
+    "playwright-nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "plenty": {
       "inputs": {
         "crate2nix": "crate2nix",
@@ -1827,14 +1843,15 @@
         "nixpkgs": [
           "nixpkgs"
         ],
+        "playwright-nixpkgs": "playwright-nixpkgs",
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796837235,
-        "narHash": "sha256-662Yv97eWHPXQBYUVB3qoshxKRENMjliM9mBCtJaQUs=",
+        "lastModified": 1797813904,
+        "narHash": "sha256-zfEPNupEIa+Pia+hK4s12m+ecxM6YMPdyOWufcfsbXg=",
         "owner": "pcarrier",
         "repo": "yas",
-        "rev": "5d97e3582896a8c8c8d57e210543884dbbc783ef",
+        "rev": "fb572d790af667d899a5f88d5e4918bf459545b9",
         "type": "github"
       },
       "original": {
