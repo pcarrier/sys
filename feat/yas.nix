@@ -10,6 +10,11 @@ let
   normalUsers = builtins.attrNames (
     lib.filterAttrs (_: u: (u.isNormalUser or false)) config.users.users
   );
+  # 0.7.4 fixes browser wake recovery without changing the protocol or worker.
+  # Serve its page on hound without dropping the desktops owned by the live
+  # servers. Keep this split specific to the compatible release.
+  liveUiUpdate =
+    config.networking.hostName == "hound" && yas.packages.${system}.yas.version == "0.7.4";
 in
 {
   imports = [ yas.nixosModules.yas ];
@@ -108,6 +113,16 @@ in
           ssl_buffer_size 4k;
         '';
         locations = {
+          "= /" = lib.mkIf liveUiUpdate {
+            root = yas.packages.${system}.yas-ui;
+            tryFiles = "/index.html =404";
+            extraConfig = ''
+              gzip on;
+              gzip_vary on;
+              add_header Cache-Control no-cache;
+              if_modified_since off;
+            '';
+          };
           "/" = {
             proxyPass = "http://127.0.0.1:3264/";
             proxyWebsockets = true;
@@ -137,6 +152,7 @@ in
     map (
       user:
       lib.nameValuePair "yas-server@${user}" {
+        restartIfChanged = lib.mkIf liveUiUpdate false;
         environment = {
           # A system service inherits no XDG_RUNTIME_DIR, and yas's compositor
           # falls back to std::env::temp_dir() when it finds none — putting the
