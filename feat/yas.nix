@@ -136,6 +136,12 @@ in
     map (
       user:
       lib.nameValuePair "yas-server@${user}" {
+        # Each server owns a desktop. Restart users individually on hound
+        # during the 0.7.5 rollout so a switch cannot end both sessions.
+        restartIfChanged = lib.mkIf (
+          config.networking.hostName == "hound"
+          && yas.packages.${pkgs.stdenv.hostPlatform.system}.yas.version == "0.7.5"
+        ) false;
         environment = {
           # A system service inherits no XDG_RUNTIME_DIR, and yas's compositor
           # falls back to std::env::temp_dir() when it finds none — putting the
