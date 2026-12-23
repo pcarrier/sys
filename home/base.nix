@@ -76,10 +76,7 @@ lib.mkMerge [
           omniwm
           orbstack
         ];
-      sessionVariables = {
-        OLLAMA_HOST = "dog";
-        ZED_WINDOW_DECORATIONS = "server";
-      };
+      sessionVariables.ZED_WINDOW_DECORATIONS = "server";
     };
     manual.manpages.enable = false;
     programs.mpv.enable = true;
