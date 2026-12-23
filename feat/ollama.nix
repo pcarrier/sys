@@ -1,7 +1,13 @@
-{ lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   services.ollama = {
     enable = true;
+    package = lib.mkIf (builtins.elem "nvidia" config.services.xserver.videoDrivers) pkgs.ollama-cuda;
     # DynamicUser keeps StateDirectory below /var/lib/private, which normal
     # users cannot traverse. A stable account lets the shared `users` group
     # retain read access to Ollama's state and models.
