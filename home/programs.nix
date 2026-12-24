@@ -14,17 +14,6 @@ let
     inherit system;
     config.allowUnfree = true;
   };
-  opencode = llm-agents.packages.${system}.opencode2.overrideAttrs (
-    old:
-    lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-      # OpenTUI loads clipboard backends with dlopen, so ELF dependency scanning
-      # misses them. Without these paths clipboard reads report "unsupported".
-      postFixup = (old.postFixup or "") + ''
-        wrapProgram $out/bin/opencode2 \
-          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.wayland pkgs.libxcb ]}
-      '';
-    }
-  );
   gitPackage = pkgs.gitFull;
   userEmail = "pc@rrier.fr";
   wtp = pkgs.buildGoModule rec {
@@ -90,10 +79,6 @@ lib.mkMerge [
       codex = {
         enable = true;
         package = pkgs-master.codex;
-      };
-      opencode = {
-        enable = true;
-        package = opencode;
       };
       difftastic = {
         enable = true;
@@ -368,8 +353,6 @@ lib.mkMerge [
           clc = "${pkgs-master.claude-code}/bin/claude --dangerously-skip-permissions --verbose --continue";
           co = "${pkgs-master.codex}/bin/codex --dangerously-bypass-approvals-and-sandbox";
           coc = "${pkgs-master.codex}/bin/codex resume --last --dangerously-bypass-approvals-and-sandbox";
-          oc = "${lib.getExe opencode} --auto";
-          occ = "${lib.getExe opencode} --auto --continue";
           ki = "${kimi-code.packages.${system}.default}/bin/kimi --yolo";
           kic = "${kimi-code.packages.${system}.default}/bin/kimi --resume --yolo";
           i = "${pkgs.uv}/bin/uvx indent";
