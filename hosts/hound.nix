@@ -22,6 +22,7 @@ lib.bare {
     ../feat/steam.nix
     ../feat/sunshine.nix
     ../feat/zfs.nix
+    ../feat/xmit-backup
     {
       home-manager.users.pcarrier.programs.nh.flake = "/src/sys";
 
