@@ -14,7 +14,6 @@
   codex-desktop,
   llm-agents,
   zen-browser,
-  kimi-code,
   nix-vscode-extensions,
   trusted ? false,
   desktop ? false,
@@ -102,7 +101,6 @@
           codex-desktop
           llm-agents
           zen-browser
-          kimi-code
           trusted
           desktop
           ;

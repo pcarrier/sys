@@ -14,7 +14,6 @@
   codex-desktop,
   llm-agents,
   zen-browser,
-  kimi-code,
   trusted ? false,
   desktop ? false,
 }:
@@ -51,7 +50,6 @@
       system
       tomorrowTheme
       trusted
-      kimi-code
       llm-agents
       plz
       ;

@@ -52,10 +52,6 @@
       url = "github:pcarrier/moo";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    kimi-code = {
-      url = "github:MoonshotAI/kimi-code";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";

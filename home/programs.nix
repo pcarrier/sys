@@ -4,7 +4,6 @@
   nixpkgs-master,
   system,
   tomorrowTheme,
-  kimi-code,
   llm-agents,
   plz,
   trusted ? false,
@@ -47,7 +46,6 @@ in
 lib.mkMerge [
   {
     home.packages = [
-      kimi-code.packages.${system}.default
       pkgs.agent-browser
       wtp
       plz.packages.${system}.default
@@ -146,7 +144,6 @@ lib.mkMerge [
           jjk.jjk
           jnoortheen.nix-ide
           mkhl.direnv
-          moonshot-ai.kimi-code
           rust-lang.rust-analyzer
           tamasfe.even-better-toml
         ];
@@ -353,8 +350,6 @@ lib.mkMerge [
           clc = "${pkgs-master.claude-code}/bin/claude --dangerously-skip-permissions --verbose --continue";
           co = "${pkgs-master.codex}/bin/codex --dangerously-bypass-approvals-and-sandbox";
           coc = "${pkgs-master.codex}/bin/codex resume --last --dangerously-bypass-approvals-and-sandbox";
-          ki = "${kimi-code.packages.${system}.default}/bin/kimi --yolo";
-          kic = "${kimi-code.packages.${system}.default}/bin/kimi --resume --yolo";
           i = "${pkgs.uv}/bin/uvx indent";
           indent = "${pkgs.uv}/bin/uvx indent";
           li = "${pkgs.uv}/bin/uv run --project ~/src/indent indent --";

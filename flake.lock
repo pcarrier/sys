@@ -1009,26 +1009,6 @@
         "type": "github"
       }
     },
-    "kimi-code": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798083014,
-        "narHash": "sha256-/Tx8f8uM+q1uJxEudTquHCqlgfMeA8qMrIRlJht8Cko=",
-        "owner": "MoonshotAI",
-        "repo": "kimi-code",
-        "rev": "93ea7fb75e26673ebb411b04f16461a10baefe07",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MoonshotAI",
-        "repo": "kimi-code",
-        "type": "github"
-      }
-    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -1616,7 +1596,6 @@
         "flake-parts": "flake-parts_2",
         "home-manager": "home-manager",
         "jovian": "jovian",
-        "kimi-code": "kimi-code",
         "llm-agents": "llm-agents",
         "moo": "moo",
         "nix-darwin": "nix-darwin",

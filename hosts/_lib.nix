@@ -24,7 +24,6 @@ let
       zen-browser
       determinate
       moo
-      kimi-code
       nix-vscode-extensions
       ;
   };
