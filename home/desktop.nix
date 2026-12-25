@@ -54,6 +54,7 @@ lib.mkIf desktop {
       codex-desktop.packages.${system}.default
       edl-ng.packages.${system}.default
       llm-agents.packages.${system}.zcode
+      element-desktop
       legcord
       networkmanagerapplet
       pcmanfm-qt
