@@ -75,6 +75,10 @@ lib.mkMerge [
           mas
           omniwm
           orbstack
+        ]
+        ++ lib.optionals (system == "aarch64-darwin") [
+          discord
+          slack
         ];
       sessionVariables.ZED_WINDOW_DECORATIONS = "server";
     };
@@ -123,10 +127,8 @@ lib.mkMerge [
   (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     home.packages = with pkgs; [
       betterdisplay
-      discord
       iterm2
       noto-fonts-color-emoji
-      slack
       steam-unwrapped
       spotify
       whatsapp-for-mac

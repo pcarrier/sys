@@ -11,22 +11,23 @@
 let
   hwloc = pkgs.hwloc.override { x11Support = true; };
   executor = llm-agents.packages.${system}.executor;
-  wsConfig = pkgs.writeText "ws.yaml" ''
-    version: "0.5"
-    processes:
-      helium:
-        command: ${lib.getExe pkgs.helium}
-        availability:
-          restart: always
-      claude-desktop:
-        command: ${claude-desktop.packages.${system}.default}/bin/claude-desktop
-        availability:
-          restart: always
-      slack:
-        command: ${pkgs.slack}/bin/slack
-        availability:
-          restart: always
-  '';
+  isX86_64Linux = system == "x86_64-linux";
+  mkProcess = command: {
+    inherit command;
+    availability.restart = "always";
+  };
+  wsConfig = pkgs.writeText "ws.yaml" (
+    lib.generators.toYAML { } {
+      version = "0.5";
+      processes = {
+        helium = mkProcess (lib.getExe pkgs.helium);
+        claude-desktop = mkProcess "${claude-desktop.packages.${system}.default}/bin/claude-desktop";
+      }
+      // lib.optionalAttrs isX86_64Linux {
+        slack = mkProcess "${pkgs.slack}/bin/slack";
+      };
+    }
+  );
   ws = pkgs.writeShellScriptBin "ws" ''
     exec ${pkgs.process-compose}/bin/process-compose up -f ${wsConfig} "$@"
   '';
@@ -43,24 +44,30 @@ let
   };
 in
 lib.mkIf desktop {
-  home.packages = with pkgs; [
-    clip
-    executor
-    ws
-    claude-desktop.packages.${system}.default
-    codex-desktop.packages.${system}.default
-    edl-ng.packages.${system}.default
-    llm-agents.packages.${system}.zcode
-    legcord
-    networkmanagerapplet
-    pcmanfm-qt
-    signal-desktop
-    spotify
-    vlc
-    xwayland-satellite
-    zoom-us
-    hwloc
-  ];
+  home.packages =
+    with pkgs;
+    [
+      clip
+      executor
+      ws
+      claude-desktop.packages.${system}.default
+      codex-desktop.packages.${system}.default
+      edl-ng.packages.${system}.default
+      llm-agents.packages.${system}.zcode
+      legcord
+      networkmanagerapplet
+      pcmanfm-qt
+      signal-desktop
+      spotify
+      vlc
+      xwayland-satellite
+      zoom-us
+      hwloc
+    ]
+    ++ lib.optionals isX86_64Linux [
+      discord
+      slack
+    ];
   programs = {
     alacritty = {
       enable = true;
