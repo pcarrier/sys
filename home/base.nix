@@ -80,6 +80,7 @@ lib.mkMerge [
         ]
         ++ lib.optionals (system == "aarch64-darwin") [
           discord
+          element-desktop
           slack
         ];
       sessionVariables.ZED_WINDOW_DECORATIONS = "server";
