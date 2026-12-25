@@ -73,7 +73,6 @@ lib.mkMerge [
         ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
           chatgpt
           (pkgs.callPackage ./claude-desktop.nix { })
-          mactrix
           mas
           omniwm
           orbstack
