@@ -77,6 +77,7 @@ lib.mkMerge [
           orbstack
         ]
         ++ lib.optionals (system == "aarch64-darwin") [
+          _1password-gui
           discord
           slack
         ];
