@@ -146,6 +146,14 @@ let
         yas.darwinModules.yas
         home-manager.darwinModules.home-manager
         ../home.nix
+        ({ pkgs, lib, ... }: {
+          # 1Password expects /Applications. Let its updater manage existing installs.
+          system.activationScripts.postActivation.text = lib.mkIf (system == "aarch64-darwin") ''
+            if [ ! -e /Applications/1Password.app ] && [ ! -L /Applications/1Password.app ]; then
+              /usr/bin/ditto ${pkgs._1password-gui}/Applications/1Password.app /Applications/1Password.app
+            fi
+          '';
+        })
         {
           services.yas = {
             enable = true;
