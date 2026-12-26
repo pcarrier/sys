@@ -1826,11 +1826,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797860542,
-        "narHash": "sha256-y5j0gK8bq7Ei9IK3lrlKhRGpcPkQ1a3LMW0cfqEs3IE=",
+        "lastModified": 1798254497,
+        "narHash": "sha256-TV4YWgu8Y00aGEZrdT+50pp78b8kui2bEVFzSX0F6R4=",
         "owner": "pcarrier",
         "repo": "yas",
-        "rev": "1a41a8c3bd5caa1ae2964c10c989b9d74cbb19cb",
+        "rev": "c181b06314033deadf2d580bf90fd7dbc50b86e0",
         "type": "github"
       },
       "original": {
