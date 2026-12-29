@@ -46,6 +46,7 @@ in
 lib.mkMerge [
   {
     home.packages = [
+      llm-agents.packages.${system}.kimi-code
       pkgs.agent-browser
       wtp
       plz.packages.${system}.default
